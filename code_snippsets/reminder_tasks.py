@@ -210,7 +210,3 @@ def search_bst_buggy(root, target):
         return search_bst_buggy(root.left, target)
     else:
         return search_bst_buggy(root.right, target)
-
-
-
-
