@@ -197,16 +197,16 @@ def selection_sort_buggy(arr):
 def print_and_return_head(head):
     current_node = head
     while current_node is not None:
-        print(current_node.val)
+        print(current_node.value)
         current_node = current_node.next
     return head
 
 def search_bst_buggy(root, target):
     if root is None:
         return False
-    if root.val == target:
+    if root.value == target:
         return True
-    elif target < root.val:
+    elif target < root.value:
         return search_bst_buggy(root.left, target)
     else:
         return search_bst_buggy(root.right, target)
