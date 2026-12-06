@@ -102,7 +102,7 @@ class LinkedList:
     def list_length_1(self, head):
         if not head:
             return 0
-        return self.list_length(head.next) + 1    
+        return self.list_length_1(head.next) + 1    
 
 # Задача 4. Найди максимум в связном списке (итеративно).
 # Если список пуст — верни None.
