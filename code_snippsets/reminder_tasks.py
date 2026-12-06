@@ -97,7 +97,7 @@ class LinkedList:
         if not head:
             return total
         total += 1
-        return self.list_length(head.next, total) + 1
+        return self.list_length(head.next, total)
     
     def list_length_1(self, head):
         if not head:
@@ -107,6 +107,8 @@ class LinkedList:
 # Задача 4. Найди максимум в связном списке (итеративно).
 # Если список пуст — верни None.
     def find_max(self, head):
+        if head is None:
+            return None
         arr_max = head.value
         current_node = head
         while current_node:
@@ -181,7 +183,7 @@ def quicksort_buggy(arr):
     pivot = arr[0]
     left = [x for x in arr if x < pivot]
     right = [x for x in arr if x > pivot]
-    return quicksort_buggy(left) + pivot + quicksort_buggy(right)
+    return quicksort_buggy(left) + [pivot] + quicksort_buggy(right)
 
 def selection_sort_buggy(arr):
     for i in range(len(arr)):
@@ -208,14 +210,6 @@ def search_bst_buggy(root, target):
         return search_bst_buggy(root.left, target)
     else:
         return search_bst_buggy(root.right, target)
-
-# Задачи
-
-# Задача 3. Бинарное дерево поиска + Рекурсия (In-order обход)
-# Условие: Дано бинарное дерево поиска (root). Напиши рекурсивную функцию
-# get_sorted_elements(root), которая возвращает список всех элементов дерева в
-# строго возрастающем порядке.
-
 
 
 
