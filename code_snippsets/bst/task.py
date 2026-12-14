@@ -71,7 +71,21 @@ class BinarySearchTree:
             return find_pair(current_node.left) or find_pair(current_node.right)
         
         return find_pair(self.root)    
-        
+
+# Задача 3. Бинарное дерево поиска + Рекурсия (In-order обход)
+# Условие: Дано бинарное дерево поиска (root). Напиши рекурсивную функцию
+# get_sorted_elements(root), которая возвращает список всех элементов дерева в
+# строго возрастающем порядке.
+
+    def get_sorted_elements(self, node):
+        if node is None:
+            return []
+
+        left = self.get_sorted_elements(node.left)
+        right = self.get_sorted_elements(node.right)
+        result = left + [node.val] + right
+        return result
+
 bst = BinarySearchTree()
 bst.insert(5)
 bst.insert(3)
@@ -82,6 +96,7 @@ bst.insert(0)
 bst.insert(7)
 
 print(bst.findTarget(28))
+print(bst.get_sorted_elements(bst.root))
 
 
 
