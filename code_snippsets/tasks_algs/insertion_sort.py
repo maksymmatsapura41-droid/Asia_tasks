@@ -12,3 +12,17 @@ def insertion_sort(arr):
             arr[j], arr[j + 1] = arr[j + 1], arr[j]
             j -= 1
         arr[j + 1] = key
+    return arr
+
+tests = [
+    [5, 2, 8, 1, 9],
+    [],             
+    [7],            
+    [1, 2, 3, 4, 5],
+    [5, 4, 3, 2, 1],
+    [3, 1, 3, 2, 1],
+    [0, -4, 7, -1], 
+]
+
+for arr in tests:
+    print(insertion_sort(arr))
